@@ -52,6 +52,8 @@ T&& conditional_forward(T&& t, std::true_type)
 template<typename T>
 const T& conditional_forward(T&& t, std::false_type)  // NOLINT(cppcoreguidelines-missing-std-forward)
 {
+    // Callers consume the reference in the same full-expression that supplies t.
+    // NOLINTNEXTLINE(bugprone-return-const-ref-from-parameter)
     return t;
 }
 
